@@ -93,7 +93,7 @@ footer{padding:50px clamp(22px,8vw,120px) 28px;background:#070605;border-top:1px
 @media(max-width:900px){.trust{display:block}}@media(max-width:680px){.trust .trust-track>div{padding:20px 30px}.trust-track{animation-duration:50s}}
 @media(prefers-reduced-motion:reduce){.trust-track{animation:none}}
 .product.c3d{background:linear-gradient(155deg,#1c130a 0%,#0a0705 42%,#020202 100%)}.product.c3d .product-visual{background:radial-gradient(ellipse at 50% 58%,rgba(224,180,92,.13),transparent 66%)}
-@media(min-width:681px){.product.c3d{padding:14px 20px 16px}.product-info h3{font-size:1.65rem}.product-info p{font-size:.78rem;line-height:1.65;margin:8px auto}.product .size-btn{padding:6px 12px}.product .sizes{margin:8px 0 0}.product .price{margin:6px 0}.product .lasting{margin-bottom:10px}.product-buttons .btn{padding:10px 16px}.wa-btn{margin-top:10px}}
+@media(min-width:681px){.product.c3d{padding:14px 20px 16px}.product-info h3{font-size:1.4rem}.product-info p{font-size:.78rem;line-height:1.65;margin:8px auto}.product .size-btn{padding:6px 12px}.product .sizes{margin:8px 0 0}.product .price{margin:6px 0}.product .lasting{margin-bottom:10px}.product-buttons .btn{padding:9px 12px}.wa-btn{margin-top:10px}}
 .product-tag{top:9px;display:inline-flex;align-items:center;gap:9px;padding:8px 20px 8px 16px;border-radius:999px;border:1px solid rgba(255,226,165,.6);background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.34),rgba(255,214,140,.16) 36%,rgba(34,24,11,.92) 78%);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -7px 12px rgba(0,0,0,.45),0 7px 18px rgba(0,0,0,.6),0 0 20px rgba(224,180,92,.3);color:var(--gold2);font-size:.58rem;font-weight:700;letter-spacing:.26em;overflow:hidden;animation:tagBob 6s ease-in-out infinite}
 .product-tag:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--gold) 65%);box-shadow:0 0 9px var(--gold)}
 .product-tag:after{content:"";position:absolute;top:3px;left:12%;width:46%;height:34%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent);pointer-events:none}
@@ -354,45 +354,21 @@ input,textarea{border-color:rgba(236,198,120,.6)}
 #noBundles{text-align:center;color:var(--muted);padding:50px 0}
 #collection.show-bundles #bundleCard{margin-top:0}
 
-/* phones: three perfumes per row, like on PC */
+/* phones: the PC cards, same layout and proportions, scaled down to fit (zoom set by fitCards) */
 @media(max-width:680px){
  .section.collection{padding-left:8px;padding-right:8px}
  .shop-tabs .btn{min-width:0;flex:1;max-width:170px;padding-left:10px;padding-right:10px}
- .products{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:6px}
- .product,.product.c3d{padding:8px 4px 8px;border-radius:14px;min-width:0}
- .product-visual{height:112px;padding:26px 0 2px}
- .product-visual:before{top:28px;height:calc(100% - 32px)}
- .product-visual:after{bottom:8px}
- .product-tag{top:6px;font-size:.4rem;letter-spacing:.1em;padding:4px 7px;gap:4px;white-space:nowrap}
- .product-tag:before{width:4px;height:4px}
- .sale-badge{top:26px;right:3px;font-size:.45rem;padding:3px 5px;letter-spacing:0}
- .product-info h3{font-size:.84rem;letter-spacing:.02em;overflow-wrap:anywhere}
- .product-info .category{font-size:.38rem;letter-spacing:.08em}
- .product-info p{font-size:.55rem;line-height:1.4;margin:4px auto;min-height:2.8em}
- .product .sizes{gap:2px;flex-wrap:nowrap;margin:4px 0 0}
- .product .size-btn{flex:1;min-width:0;padding:5px 0;font-size:.46rem;letter-spacing:0;white-space:nowrap}
- .product .price{font-size:.78rem;margin:5px 0 2px}
- .product .price s.was{display:block;margin:0}
- .product .lasting{font-size:.46rem;letter-spacing:0;margin-bottom:6px}
- .product .product-buttons{flex-direction:column;align-items:stretch;gap:4px}
- .product .product-buttons .btn{width:100%;min-width:0;min-height:28px;padding:6px 2px;font-size:.46rem;letter-spacing:.04em}
- .product .wa-btn{font-size:.42rem;letter-spacing:.02em;margin-top:6px}
- .product .oos-inline,.product [class*=oos]{letter-spacing:.04em}
-}
-/* neat rectangular perfume cards: straight, still, evenly aligned */
-.products .product.c3d,.products .product.c3d.in,.products .product.c3d.settled.in,.products .product.c3d:hover{opacity:1;transform:none;translate:none;animation:none!important;border-radius:6px}
-.products .product.c3d:before,.products .product.c3d:after{display:none}
-.products .product-tag{animation:none}
-.products .product{display:flex;flex-direction:column}
-.products .product-info{flex:1;display:flex;flex-direction:column}
-.products .product-info .price{margin-top:auto;padding-top:8px}
-.products .size-btn,.products .product-buttons .btn{border-radius:3px}
-@media(max-width:680px){
- .products{gap:8px}
- .products .product-info p,.products .product .lasting{display:none}
- .products .product-info h3{min-height:2.3em;display:flex;align-items:center;justify-content:center;line-height:1.1}
- .products .product .sizes{margin-bottom:4px}
- .products .product .price{min-height:2.4em;display:flex;flex-direction:column;justify-content:center;margin-bottom:6px}
+ .products{grid-template-columns:repeat(3,minmax(0,1fr));width:1060px;max-width:none;gap:20px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .products .product.c3d{padding:14px 20px 16px;border-radius:28px}
+ .products .product-visual{height:190px}
+ .products .product-info h3{font-size:1.4rem}
+ .products .product-info p{font-size:.72rem;line-height:1.55;margin:6px auto;min-height:2.9em}
+ .products .product .size-btn{padding:6px 12px}
+ .products .product .sizes{margin:8px 0 0;flex-wrap:nowrap}
+ .products .product .price{margin:6px 0}
+ .products .product .lasting{margin-bottom:10px}
+ .products .product-buttons .btn{padding:9px 12px}
+ .products .wa-btn{margin-top:10px}
 }
 </style>
 </head>
@@ -704,6 +680,8 @@ function renderCustomBundles(){
   initC3D(el,renderedOnce)})}
 $("#customBundles").addEventListener("click",e=>{const b=e.target.closest("button"),el=e.target.closest(".bundle");if(!b||!el)return;const id="b:"+el.dataset.b,size=+el.dataset.size||DEFAULT_SIZE;if(b.classList.contains("cb-add"))addToCart(id,size);else if(b.classList.contains("cb-wa"))orderNow(id,size)});
 $("#shopTabs").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const on=t.dataset.view==="bundles";$("#collection").classList.toggle("show-bundles",on);$$("#shopTabs button").forEach(b=>{const a=b===t;b.classList.toggle("outline",!a);b.setAttribute("aria-pressed",a)});$("#noBundles").hidden=!on||$("#bundleCard").style.display!=="none"||!!$("#customBundles").children.length});
+function fitCards(){const g=$("#productGrid");g.style.zoom=matchMedia("(max-width:680px)").matches?(document.documentElement.clientWidth-16)/1060:""}
+addEventListener("resize",fitCards);fitCards();
 function applyProducts(){renderProducts();renderBundleCard();renderCustomBundles();renderCampaign();syncCart();updateCart();renderAdmin()}
 
 /* ---------------- store database (Firebase, or browser-only demo) ---------------- */
