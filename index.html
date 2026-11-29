@@ -346,6 +346,39 @@ header{border-bottom:1px solid rgba(232,196,120,.34)}
 .modal{background:#0c0a07;border-color:rgba(236,198,120,.7)}
 input,textarea{border-color:rgba(236,198,120,.6)}
 .product{border-color:rgba(240,204,126,.8)}
+/* Perfumes / Bundles switch */
+.shop-tabs{display:flex;justify-content:center;gap:10px;margin:0 auto 28px}
+.shop-tabs .btn{min-width:150px}
+.shop-tabs .btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#17120b}
+#collection:not(.show-bundles) #bundleCard,#collection:not(.show-bundles) #customBundles,#collection.show-bundles #productGrid{display:none!important}
+#noBundles{text-align:center;color:var(--muted);padding:50px 0}
+#collection.show-bundles #bundleCard{margin-top:0}
+
+/* phones: three perfumes per row, like on PC */
+@media(max-width:680px){
+ .section.collection{padding-left:8px;padding-right:8px}
+ .shop-tabs .btn{min-width:0;flex:1;max-width:170px;padding-left:10px;padding-right:10px}
+ .products{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:6px}
+ .product,.product.c3d{padding:8px 4px 8px;border-radius:14px;min-width:0}
+ .product-visual{height:112px;padding:26px 0 2px}
+ .product-visual:before{top:28px;height:calc(100% - 32px)}
+ .product-visual:after{bottom:8px}
+ .product-tag{top:6px;font-size:.4rem;letter-spacing:.1em;padding:4px 7px;gap:4px;white-space:nowrap}
+ .product-tag:before{width:4px;height:4px}
+ .sale-badge{top:26px;right:3px;font-size:.45rem;padding:3px 5px;letter-spacing:0}
+ .product-info h3{font-size:.84rem;letter-spacing:.02em;overflow-wrap:anywhere}
+ .product-info .category{font-size:.38rem;letter-spacing:.08em}
+ .product-info p{font-size:.55rem;line-height:1.4;margin:4px auto;min-height:2.8em}
+ .product .sizes{gap:2px;flex-wrap:nowrap;margin:4px 0 0}
+ .product .size-btn{flex:1;min-width:0;padding:5px 0;font-size:.46rem;letter-spacing:0;white-space:nowrap}
+ .product .price{font-size:.78rem;margin:5px 0 2px}
+ .product .price s.was{display:block;margin:0}
+ .product .lasting{font-size:.46rem;letter-spacing:0;margin-bottom:6px}
+ .product .product-buttons{flex-direction:column;align-items:stretch;gap:4px}
+ .product .product-buttons .btn{width:100%;min-width:0;min-height:28px;padding:6px 2px;font-size:.46rem;letter-spacing:.04em}
+ .product .wa-btn{font-size:.42rem;letter-spacing:.02em;margin-top:6px}
+ .product .oos-inline,.product [class*=oos]{letter-spacing:.04em}
+}
 </style>
 </head>
 <body>
@@ -368,8 +401,9 @@ input,textarea{border-color:rgba(236,198,120,.6)}
 </section>
 <div class="trust" aria-label="Cash on Delivery, Nationwide Delivery, Easy Exchange, Order via WhatsApp"><div class="trust-track"><div><span>✦</span>Cash on Delivery</div><div><span>❖</span>Nationwide Delivery</div><div><span>◇</span>Easy Exchange</div><div><span>✆</span>Order via WhatsApp</div><div aria-hidden="true"><span>✦</span>Cash on Delivery</div><div aria-hidden="true"><span>❖</span>Nationwide Delivery</div><div aria-hidden="true"><span>◇</span>Easy Exchange</div><div aria-hidden="true"><span>✆</span>Order via WhatsApp</div><div aria-hidden="true"><span>✦</span>Cash on Delivery</div><div aria-hidden="true"><span>❖</span>Nationwide Delivery</div><div aria-hidden="true"><span>◇</span>Easy Exchange</div><div aria-hidden="true"><span>✆</span>Order via WhatsApp</div><div aria-hidden="true"><span>✦</span>Cash on Delivery</div><div aria-hidden="true"><span>❖</span>Nationwide Delivery</div><div aria-hidden="true"><span>◇</span>Easy Exchange</div><div aria-hidden="true"><span>✆</span>Order via WhatsApp</div><div aria-hidden="true"><span>✦</span>Cash on Delivery</div><div aria-hidden="true"><span>❖</span>Nationwide Delivery</div><div aria-hidden="true"><span>◇</span>Easy Exchange</div><div aria-hidden="true"><span>✆</span>Order via WhatsApp</div><div aria-hidden="true"><span>✦</span>Cash on Delivery</div><div aria-hidden="true"><span>❖</span>Nationwide Delivery</div><div aria-hidden="true"><span>◇</span>Easy Exchange</div><div aria-hidden="true"><span>✆</span>Order via WhatsApp</div><div aria-hidden="true"><span>✦</span>Cash on Delivery</div><div aria-hidden="true"><span>❖</span>Nationwide Delivery</div><div aria-hidden="true"><span>◇</span>Easy Exchange</div><div aria-hidden="true"><span>✆</span>Order via WhatsApp</div><div aria-hidden="true"><span>✦</span>Cash on Delivery</div><div aria-hidden="true"><span>❖</span>Nationwide Delivery</div><div aria-hidden="true"><span>◇</span>Easy Exchange</div><div aria-hidden="true"><span>✆</span>Order via WhatsApp</div></div></div>
 <section class="section collection" id="collection"><div class="section-head reveal"><div class="eyebrow">The signature collection</div><h2>Find Your <em style="color:var(--gold2)">Fragrance</em></h2><p>Three distinctive expressions. Each created to become part of your presence.</p><button class="btn outline" id="quizOpen" style="margin-top:28px">Find my scent ↗</button></div>
+<div class="shop-tabs" id="shopTabs"><button class="btn" type="button" data-view="perfumes" aria-pressed="true">Perfumes</button><button class="btn outline" type="button" data-view="bundles" aria-pressed="false">Bundles</button></div>
 <div class="products" id="productGrid"></div>
-<div class="bundle c3d" id="bundleCard" data-tilt=".3"><div class="bundle-art" id="bundleArt"></div><div class="bundle-copy"><div class="eyebrow">Special offer · Save 15%</div><h3>The Complete Collection</h3><p id="bundleNames"></p><div class="sizes" id="bundleSizes"></div><div class="bundle-price"><span class="was" id="bundleWas"></span><span class="now" id="bundleNow"></span><span class="save" id="bundleSave"></span></div><div class="product-buttons" style="justify-content:flex-start"><button class="btn" id="bundleAdd">Add bundle to cart ↗</button><button class="btn outline" id="bundleWa">✆ Order bundle</button></div></div></div><div id="customBundles"></div></section>
+<div class="bundle c3d" id="bundleCard" data-tilt=".3"><div class="bundle-art" id="bundleArt"></div><div class="bundle-copy"><div class="eyebrow">Special offer · Save 15%</div><h3>The Complete Collection</h3><p id="bundleNames"></p><div class="sizes" id="bundleSizes"></div><div class="bundle-price"><span class="was" id="bundleWas"></span><span class="now" id="bundleNow"></span><span class="save" id="bundleSave"></span></div><div class="product-buttons" style="justify-content:flex-start"><button class="btn" id="bundleAdd">Add bundle to cart ↗</button><button class="btn outline" id="bundleWa">✆ Order bundle</button></div></div></div><div id="customBundles"></div><p id="noBundles" hidden>No bundles are available right now.</p></section>
 <section class="campaign" id="story"><div class="campaign-image" role="img" aria-label="USAMA SCENT fragrance collection" id="campaignArt"></div><div class="campaign-copy reveal"><div class="eyebrow">The soul of USAMA SCENT</div><h2>Every fragrance<br>tells a <em style="color:var(--gold2)">story.</em></h2><p>At USAMA SCENT, we believe that a fragrance is more than just a scent. It is a reflection of personality, elegance, and individuality. Every fragrance is an opportunity to create a lasting impression.</p><a class="btn outline" href="#collection">Discover your signature ↗</a></div></section>
 <section class="section features" id="experience"><div class="section-head reveal"><div class="eyebrow">The USAMA SCENT promise</div><h2>Made to Be <em style="color:var(--gold2)">Remembered</em></h2><p>Thoughtful fragrance experiences, created around the details that matter.</p></div><div class="feature-grid">
 <div class="feature c3d"><div class="symbol">✧</div><h3>Long-lasting</h3><p>Enjoy a lasting fragrance experience of 7–8 hours.</p></div><div class="feature c3d"><div class="symbol">◇</div><h3>Premium quality</h3><p>Discover fragrances designed around elegance and distinction.</p></div><div class="feature c3d"><div class="symbol">❋</div><h3>Unique collection</h3><p>Fragrances for different personalities and preferences.</p></div><div class="feature c3d"><div class="symbol">♡</div><h3>Customer care</h3><p>Your experience and satisfaction matter to us.</p></div>
@@ -654,6 +688,7 @@ function renderCustomBundles(){
   const add=el.querySelector(".cb-add"),wa=el.querySelector(".cb-wa");add.disabled=!ok;add.textContent=ok?"Add bundle to cart ↗":"Currently unavailable";wa.textContent=ok?"✆ Order bundle":"✆ Ask about availability";
   initC3D(el,renderedOnce)})}
 $("#customBundles").addEventListener("click",e=>{const b=e.target.closest("button"),el=e.target.closest(".bundle");if(!b||!el)return;const id="b:"+el.dataset.b,size=+el.dataset.size||DEFAULT_SIZE;if(b.classList.contains("cb-add"))addToCart(id,size);else if(b.classList.contains("cb-wa"))orderNow(id,size)});
+$("#shopTabs").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const on=t.dataset.view==="bundles";$("#collection").classList.toggle("show-bundles",on);$$("#shopTabs button").forEach(b=>{const a=b===t;b.classList.toggle("outline",!a);b.setAttribute("aria-pressed",a)});$("#noBundles").hidden=!on||$("#bundleCard").style.display!=="none"||!!$("#customBundles").children.length});
 function applyProducts(){renderProducts();renderBundleCard();renderCustomBundles();renderCampaign();syncCart();updateCart();renderAdmin()}
 
 /* ---------------- store database (Firebase, or browser-only demo) ---------------- */
@@ -663,7 +698,9 @@ const strip=p=>({name:p.name,gender:p.gender,family:p.family,discount:p.discount
 const slimAll=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v.imageMode==="default"?{...v,image:""}:v]));
 async function initBackend(){
  if(DEMO){
-  const saved=LS.get("usamascent_demo_products",null);
+  let saved=LS.get("usamascent_demo_products",null);
+  /* one time: add built-in perfumes missing from an older saved list; saved edits win */
+  if(!LS.get("usamascent_seed_merged",false)){if(saved!==null){saved={...SEED,...saved};LS.set("usamascent_demo_products",saved)}LS.set("usamascent_seed_merged",true)}
   if(saved!==null){PRODUCTS=normAll(saved);seedMode=false}
   const sb=LS.get("usamascent_demo_bundles",null);if(sb!==null)BUNDLES=normBundles(sb);
   applyProducts();const u=LS.get("usamascent_demo_user",null);if(u)setUser(u);return}
