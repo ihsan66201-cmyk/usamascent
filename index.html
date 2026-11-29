@@ -379,6 +379,21 @@ input,textarea{border-color:rgba(236,198,120,.6)}
  .product .wa-btn{font-size:.42rem;letter-spacing:.02em;margin-top:6px}
  .product .oos-inline,.product [class*=oos]{letter-spacing:.04em}
 }
+/* neat rectangular perfume cards: straight, still, evenly aligned */
+.products .product.c3d,.products .product.c3d.in,.products .product.c3d.settled.in,.products .product.c3d:hover{opacity:1;transform:none;translate:none;animation:none!important;border-radius:6px}
+.products .product.c3d:before,.products .product.c3d:after{display:none}
+.products .product-tag{animation:none}
+.products .product{display:flex;flex-direction:column}
+.products .product-info{flex:1;display:flex;flex-direction:column}
+.products .product-info .price{margin-top:auto;padding-top:8px}
+.products .size-btn,.products .product-buttons .btn{border-radius:3px}
+@media(max-width:680px){
+ .products{gap:8px}
+ .products .product-info p,.products .product .lasting{display:none}
+ .products .product-info h3{min-height:2.3em;display:flex;align-items:center;justify-content:center;line-height:1.1}
+ .products .product .sizes{margin-bottom:4px}
+ .products .product .price{min-height:2.4em;display:flex;flex-direction:column;justify-content:center;margin-bottom:6px}
+}
 </style>
 </head>
 <body>
